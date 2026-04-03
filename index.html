@@ -2,7 +2,7 @@
 <html lang="en" xml:lang="en" xmlns="http://www.w3.org/1999/xhtml">
   <head>
     <meta charset="utf-8" />
-    <title>Web Access Control</title>
+    <title>Web Access Control 2.0</title>
     <meta content="width=device-width, initial-scale=1, shrink-to-fit=no" name="viewport" />
     <style>
 main,
@@ -224,8 +224,8 @@ content:counter(appendix, upper-alpha) "." counter(sub-appendix) "\00a0";
     <main>
       <article about="" typeof="schema:Article">
         <div class="head">
-          <h1 property="schema:name">Web Access Control</h1>
-          <p id="w3c-state">Editor’s Draft, <time datetime="2024-06-03T00:00:00Z">2026-03-24</time></p>
+          <h1 property="schema:name">Web Access Control 2.0</h1>
+          <p id="w3c-state">Editor’s Draft, <time datetime="2026-04-03T00:00:00Z">2026-04-03</time></p>
           <details open="">
             <summary>More details about this document</summary>
             <dl id="document-identifier">
@@ -245,15 +245,15 @@ content:counter(appendix, upper-alpha) "." counter(sub-appendix) "\00a0";
               <dd><a href="https://github.com/solid/web-access-control-spec/commits/main/index.html">Commit history</a></dd>
             </dl>
             <dl id="document-editors">
-              <dt>Editors</dt>
-              <dd data-editor-id="46140" id="Sarven-Capadisli"><span about="" rel="schema:creator schema:editor"><span about="https://csarven.ca/#i" typeof="schema:Person"><a href="https://csarven.ca/" rel="schema:url"><span about="https://csarven.ca/#i" property="schema:name"><span property="schema:givenName">Sarven</span> <span property="schema:familyName">Capadisli</span></span></a></span></span></dd>
+              <dt>Editor</dt>
+              <dd><a about="" href="https://melvin.me" rel="schema:creator schema:editor" resource="https://melvin.me/#me">Melvin Carvalho</a></dd>
             </dl>
             <dl id="document-authors">
               <dt>Authors</dt>
               <dd data-editor-id="2017" id="Tim-Berners-Lee"><span about="" rel="schema:author"><span about="https://www.w3.org/People/Berners-Lee/card#i" typeof="schema:Person"><a href="https://www.w3.org/People/Berners-Lee/" rel="schema:url"><span about="https://www.w3.org/People/Berners-Lee/card#i" property="schema:name"><span property="schema:givenName">Tim</span> <span property="schema:familyName">Berners-Lee</span></span></a></span></span></dd>
               <dd id="Henry-Story"><span about="" rel="schema:author"><span about="https://bblfish.net/profile/card#me" typeof="schema:Person"><a href="https://bblfish.net/" rel="schema:url"><span about="https://bblfish.net/profile/card#me" property="schema:name"><span property="schema:givenName">Henry</span> <span property="schema:familyName">Story</span></span></a></span></span></dd>
               <dd><a about="" href="https://csarven.ca/" rel="schema:author" resource="https://csarven.ca/#i">Sarven Capadisli</a></dd>
-              <dd data-editor-id="128292" id="Christoph-Braun"><span about="" rel="schema:author"><span about="https://uvdsl.solid.aifb.kit.edu/profile/card#me" typeof="schema:Person"><a href="https://aifb.kit.edu/web/Christoph_Braun/en" rel="schema:url"><span about="https://uvdsl.solid.aifb.kit.edu/profile/card#me" property="schema:name"><span property="schema:givenName">Christoph</span> <span property="schema:familyName">Braun</span></span></a></span></span></dd>
+              <dd><a about="" href="https://melvin.me" rel="schema:author" resource="https://melvin.me/#me">Melvin Carvalho</a></dd>
             </dl>
             <dl id="document-created">
               <dt>Created</dt>
@@ -837,8 +837,9 @@ content:counter(appendix, upper-alpha) "." counter(sub-appendix) "\00a0";
                   <section id="condition-evaluation" inlist="" rel="schema:hasPart" resource="#condition-evaluation">
                     <h4 property="schema:name">Condition Evaluation</h4>
                     <div datatype="rdf:HTML" property="schema:description">
-                      <p about="" id="server-condition-evaluation" rel="spec:requirement" resource="#server-condition-evaluation"><span property="spec:statement">When an Authorization includes one or more <code>acl:condition</code> properties, the <span rel="spec:requirementSubject" resource="spec:Server">server</span> <span rel="spec:requirementLevel" resource="spec:MUST">MUST</span> only consider conditions whose types are signalled via <a href="#acl-resource-condition-discovery">ACL Resource Condition Discovery</a>. Conditions whose types are not signalled are not used in Authorization Evaluation.</span></p>
-                      <p about="" id="server-condition-evaluation-conjunctive" rel="spec:requirement" resource="#server-condition-evaluation-conjunctive"><span property="spec:statement">When an Authorization includes one or more <code>acl:condition</code> properties whose types are signalled, the <span rel="spec:requirementSubject" resource="spec:Server">server</span> <span rel="spec:requirementLevel" resource="spec:MUST">MUST</span> match an Authorization only when all such conditions are satisfied.</span></p>
+                      <p about="" id="server-condition-evaluation" rel="spec:requirement" resource="#server-condition-evaluation"><span property="spec:statement">When an Authorization includes one or more <code>acl:condition</code> properties, the <span rel="spec:requirementSubject" resource="spec:Server">server</span> <span rel="spec:requirementLevel" resource="spec:MUST">MUST</span> treat the Authorization as non-applicable if any condition's type is not signalled via <a href="#acl-resource-condition-discovery">ACL Resource Condition Discovery</a>.</span></p>
+                      <p about="" id="server-condition-evaluation-conjunctive" rel="spec:requirement" resource="#server-condition-evaluation-conjunctive"><span property="spec:statement">When an Authorization includes one or more <code>acl:condition</code> properties whose types are all signalled, the <span rel="spec:requirementSubject" resource="spec:Server">server</span> <span rel="spec:requirementLevel" resource="spec:MUST">MUST</span> match an Authorization only when all such conditions are satisfied.</span></p>
+                      <p about="" id="server-condition-write-validation" rel="spec:requirement" resource="#server-condition-write-validation"><span property="spec:statement">When a client attempts to create or update an ACL resource containing an <code>acl:condition</code> whose type is not signalled, the <span rel="spec:requirementSubject" resource="spec:Server">server</span> <span rel="spec:requirementLevel" resource="spec:SHOULD">SHOULD</span> respond with <code>422 Unprocessable Entity</code>.</span></p>
                       <p>This specification defines condition types in <cite><a href="#access-conditions" rel="rdfs:seeAlso">Access Conditions</a></cite>. Additional condition types can be defined as per <cite><a href="#authorization-extensions" rel="rdfs:seeAlso">Authorization Extensions</a></cite>.</p>
                     </div>
                   </section>
@@ -1066,7 +1067,7 @@ access-mode      = "read" / "write" / "append" / "control"</pre>
                   <p id="consider-acl-resource-activities">Implementations are encouraged to use mechanisms to record activities about ACL resources for the purpose of accountability and integrity, e.g., by having audit trails, notification of changes, reasons for change, preserving provenance information.</p>
                   <p id="consider-provenance-accountability">Implementations that want to allow a class of write or control operations on resources are encouraged to require agents to be authenticated, e.g., for purposes of provenance or accountability.</p>
                   <p about="" id="consider-client-agnostic-control" rel="spec:advisement" resource="#consider-client-agnostic-control"><span property="spec:statement">Implementations are <span rel="spec:advisementLevel" resource="spec:Encouraged">encouraged</span> to consider scenarios in which Authorizations granting <code>acl:Control</code> are client-agnostic and issuer-agnostic, avoiding inadvertent <a href="#loss-of-control-mitigation" rel="rdfs:seeAlso">loss of control</a> if a client or issuer becomes unavailable or untrustworthy, as well as scenarios in which restricting control access to specific clients or issuers could expose the controller to manipulation through a malicious client or issuer.</span></p>
-                  <p about="" id="consider-condition-legacy" rel="spec:advisement" resource="#consider-condition-legacy"><span property="spec:statement">Implementations are <span rel="spec:advisementLevel" resource="spec:StronglyEncouraged">strongly encouraged</span> to be aware that Authorizations including <code>acl:condition</code> values evaluated by a server without condition support, such as following data migration from a conditions-aware server, could result in elevated access rights. Implementations are strongly encouraged to verify Authorizations with conditions against the condition capabilities of the server prior to deployment.</span></p>
+                  <p about="" id="consider-condition-legacy" rel="spec:advisement" resource="#consider-condition-legacy"><span property="spec:statement">Authorizations including <code>acl:condition</code> values evaluated by a server implementing this specification will be treated as non-applicable if any condition type is unsupported, as per <a href="#condition-evaluation">Condition Evaluation</a>. This ensures that data migration from a conditions-aware server to a server with less condition support cannot result in elevated access rights. Authorization evaluation is monotonic with respect to conditions: adding a condition can only restrict access, never expand it.</span></p>
                 </div>
               </section>
               <section id="privacy-considerations" inlist="" rel="schema:hasPart" resource="#privacy-considerations" typeof="spec:PrivacyConsiderations">
